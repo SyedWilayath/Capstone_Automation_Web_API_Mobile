@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Complete Automation Suite" verbose="1">
+
+    <!-- Web Tests -->
+    <test name="Web - MakeMyTrip Round-Trip Flight Search &amp; Booking">
+        <classes>
+            <class name="web.tests.MakeMyTripTest"/>
+        </classes>
+    </test>
+
+    <!-- API Tests -->
+    <test name="API - Place API Cucumber BDD">
+        <classes>
+            <class name="tests.api.PlaceApiTestRunner"/>
+        </classes>
+    </test>
+
+    <!-- Mobile Tests (optional) -->
+    <test name="Mobile Tests">
+        <packages>
+            <package name="mobile.tests"/>
+        </packages>
+    </test>
+</suite>

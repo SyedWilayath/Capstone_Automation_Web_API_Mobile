@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" monitorInterval="30">
+    <Properties>
+        <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</Property>
+        <Property name="LOG_DIR">logs</Property>
+        <Property name="FILE_NAME">automation</Property>
+    </Properties>
+
+    <Appenders>
+        <!-- Console Appender -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+        </Console>
+
+        <!-- Rolling File Appender -->
+        <RollingFile name="RollingFile" fileName="${LOG_DIR}/${FILE_NAME}.log"
+                     filePattern="${LOG_DIR}/$${date:yyyy-MM}/${FILE_NAME}-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="10 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="30">
+                <Delete basePath="${LOG_DIR}" maxDepth="2">
+                    <IfFileName glob="*/${FILE_NAME}-*.log.gz"/>
+                    <IfLastModified age="30d"/>
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+
+        <!-- Async Appender for better performance -->
+        <Async name="Async">
+            <AppenderRef ref="RollingFile"/>
+            <AppenderRef ref="Console"/>
+        </Async>
+    </Appenders>
+
+    <Loggers>
+        <!-- Root Logger -->
+        <Root level="INFO">
+            <AppenderRef ref="Async"/>
+        </Root>
+
+        <!-- Framework Loggers -->
+        <Logger name="web" level="DEBUG" additivity="false">
+            <AppenderRef ref="Async"/>
+        </Logger>
+        <Logger name="api" level="DEBUG" additivity="false">
+            <AppenderRef ref="Async"/>
+        </Logger>
+        <Logger name="mobile" level="DEBUG" additivity="false">
+            <AppenderRef ref="Async"/>
+        </Logger>
+        <Logger name="utils" level="DEBUG" additivity="false">
+            <AppenderRef ref="Async"/>
+        </Logger>
+
+        <!-- Third-party Loggers (reduce noise) -->
+        <Logger name="org.openqa.selenium" level="WARN" additivity="false">
+            <AppenderRef ref="Async"/>
+        </Logger>
+        <Logger name="io.rest-assured" level="WARN" additivity="false">
+            <AppenderRef ref="Async"/>
+        </Logger>
+        <Logger name="io.appium" level="WARN" additivity="false">
+            <AppenderRef ref="Async"/>
+        </Logger>
+        <Logger name="org.apache.http" level="WARN" additivity="false">
+            <AppenderRef ref="Async"/>
+        </Logger>
+    </Loggers>
+</Configuration>

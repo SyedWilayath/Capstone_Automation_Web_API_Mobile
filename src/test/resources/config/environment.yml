@@ -1,0 +1,19 @@
+dev:
+  base_url: "https://sandbox.example.com"
+  api_timeout: 30000
+  amazon:
+    client_id: "YOUR_CLIENT_ID"
+    client_secret: "YOUR_CLIENT_SECRET"
+    refresh_token: "YOUR_REFRESH_TOKEN"
+    marketplace_id: "ATVPDKIKX0DER"
+    api_base_url: "https://sellingpartnerapi-na.amazon.com"
+    auth_endpoint: "https://www.amazon.com/auth/o2/token"
+    mws_url: "https://mws.amazon.com"
+
+test:
+  base_url: "https://test.example.com"
+  api_timeout: 30000
+
+prod:
+  base_url: "https://example.com"
+  api_timeout: 60000
